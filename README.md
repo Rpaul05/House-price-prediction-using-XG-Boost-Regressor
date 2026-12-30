@@ -1,39 +1,97 @@
-# House Price Prediction using XGBoost Regressor
+# 🏡 House Price Prediction using XGBoost Regressor
 
-Estimating house prices in King County, Washington (Seattle area) with a tuned XGBoost model, using 21,613 sales from 2014–2015.
+A machine learning project focused on predicting residential property prices in **King County, Washington (Seattle metropolitan area)** using XGBoost Regression.
 
-## Results (4,324 unseen sales)
+The project uses **21,613 housing sales records from 2014–2015** to develop and evaluate regression models, with the objective of improving prediction accuracy through feature engineering and hyperparameter tuning.
 
-| Model | R² | MAE | RMSE | MAPE |
-|---|---|---|---|---|
-| Linear regression | 0.850 | $82,134 | $144,836 | 15.0% |
-| XGBoost (default) | 0.901 | $65,485 | $117,725 | 12.0% |
-| **XGBoost (tuned)** | **0.905** | **$63,016** | **$115,286** | **11.7%** |
+---
 
-- **58%** of estimates are within 10% of the sale price, and **84%** are within 20%
-- **Main price drivers:** living area, zip code, grade and coordinates
-- **Known weakness:** homes above $1 million are underestimated by about 7%
+## 📊 Model Performance
 
-![Evaluation](images/evaluation.png)
-![Location](images/location.png)
-![Feature importance](images/feature_importance.png)
+The models were evaluated on **4,324 unseen house sales**.
 
-## Workflow
+| Model | R² Score | MAE | RMSE | MAPE |
+|---|---:|---:|---:|---:|
+| Linear Regression | 0.850 | $82,134 | $144,836 | 15.0% |
+| XGBoost (Default) | 0.901 | $65,485 | $117,725 | 12.0% |
+| **XGBoost (Tuned)** | **0.905** | **$63,016** | **$115,286** | **11.7%** |
 
-1. **Quality checks** – a 33-bedroom typing error fixed, resold homes identified
-2. **EDA** – price against size, quality, view, location and neighbourhood
-3. **Train/test split** – 80/20, grouped by house so a resold home is never on both sides
-4. **Feature engineering** – age, renovation, sale date, size relative to neighbours, target-encoded zip code
-5. **Training** – default XGBoost against linear regression
-6. **Tuning** – randomised search over eight parameters
-7. **Evaluation** – R², MAE, RMSE, MAPE and error by price band
-8. **Inference** – `predict_house_price()` for a single home
+### Key Findings
 
-## Run it
+- **58%** of predictions fall within 10% of the actual sale price.
+- **84%** of predictions fall within 20% of the actual sale price.
+- **Important price drivers:** Living area, ZIP code, property grade, and geographical coordinates.
+- **Model limitation:** Houses priced above $1 million tend to be underestimated by approximately 7%.
 
-```bash
-pip install -r requirements.txt
-jupyter notebook notebooks/house_price_xgboost.ipynb
-```
+The tuned XGBoost model achieved the best overall performance, reducing prediction errors compared with both the baseline XGBoost model and Linear Regression.
 
-**Tech stack:** Python, pandas, NumPy, Matplotlib, seaborn, scikit-learn, XGBoost
+---
+
+## 📈 Visualizations
+
+The project includes visualizations to understand model performance, geographical patterns, and feature contributions.
+
+### Model Evaluation
+![Model Evaluation](images/evaluation.png)
+
+### Geographical Distribution
+![Location Analysis](images/location.png)
+
+### Feature Importance
+![Feature Importance](images/feature_importance.png)
+
+---
+
+## ⚙️ Project Workflow
+
+The project follows a structured machine learning pipeline:
+
+1. **Data Quality Checks**
+   - Corrected an invalid 33-bedroom entry.
+   - Identified properties that appeared multiple times due to resale records.
+
+2. **Exploratory Data Analysis (EDA)**
+   - Examined relationships between house prices and property characteristics.
+   - Analyzed size, quality, view, location, and neighbourhood patterns.
+
+3. **Train-Test Split**
+   - Divided the dataset using an 80:20 ratio.
+   - Grouped records by house to prevent resold properties from appearing in both training and testing sets.
+
+4. **Feature Engineering**
+   - Created features related to property age and renovation.
+   - Incorporated sale-date information.
+   - Calculated property size relative to neighbouring houses.
+   - Applied target encoding to ZIP codes.
+
+5. **Baseline Model Training**
+   - Trained a Linear Regression model.
+   - Developed a default XGBoost model for comparison.
+
+6. **Hyperparameter Tuning**
+   - Performed randomized search across eight hyperparameters.
+   - Selected an improved XGBoost configuration.
+
+7. **Model Evaluation**
+   - Evaluated performance using R², MAE, RMSE, and MAPE.
+   - Analyzed prediction errors across different house-price ranges.
+
+8. **Price Prediction**
+   - Implemented `predict_house_price()` to estimate the price of an individual property.
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical computations |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Scikit-learn | Model evaluation and machine learning utilities |
+| XGBoost | Gradient boosting regression |
+
+---
+
